@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="diagram.json" />
+    <File Path="platformio.ini" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src\main.cpp" />
+  </Folder>
+</Solution>

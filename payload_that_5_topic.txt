@@ -1,0 +1,65 @@
+================================================================================
+BÁO CÁO ĐỒ ÁN IOT - VƯỜN RAU THỦY CANH TỰ ĐỘNG (NHÓM 1)
+BẢNG DỮ LIỆU PAYLOAD THỰC TẾ CỦA CÁC TOPIC MQTT HỆ THỐNG
+================================================================================
+Địa chỉ VPS Public: 161.118.246.42 (hoặc IP LAN cục bộ qua Mosquitto Broker)
+Hệ điều hành VPS: Windows 10 Enterprise LTSC
+Hệ thống trung tâm: Node-RED & MQTT Mosquitto Broker (Port 1883)
+Reverse Proxy: Caddy Web Server (Port 80)
+
+--------------------------------------------------------------------------------
+1. TOPIC: farm/sensor/temp  (esp32/dht22/temperature)
+--------------------------------------------------------------------------------
+- Hướng truyền: Uplink (ESP32 -> Mosquitto Broker:1883 -> Node-RED)
+- Giao thức & Định dạng: MQTT QoS 0, Chuỗi JSON
+- Chu kỳ gửi: 2000 ms (2 giây / lần)
+[PAYLOAD MẪU THỰC TẾ]:
+{"temperature":26.8}
+
+--------------------------------------------------------------------------------
+2. TOPIC: farm/sensor/humidity  (esp32/dht22/humidity)
+--------------------------------------------------------------------------------
+- Hướng truyền: Uplink (ESP32 -> Mosquitto Broker:1883 -> Node-RED)
+- Giao thức & Định dạng: MQTT QoS 0, Chuỗi JSON
+- Chu kỳ gửi: 2000 ms (2 giây / lần)
+[PAYLOAD MẪU THỰC TẾ]:
+{"humidity":65.4}
+
+--------------------------------------------------------------------------------
+3. TOPIC: farm/sensor/light  (esp32/ldr/light)
+--------------------------------------------------------------------------------
+- Hướng truyền: Uplink (ESP32 -> Mosquitto Broker:1883 -> Node-RED)
+- Giao thức & Định dạng: MQTT QoS 0, Chuỗi JSON
+- Thuật toán biên: Bộ lọc Moving Average 15 mẫu ADC (lấy mẫu mỗi 100ms)
+[PAYLOAD MẪU THỰC TẾ]:
+{"light_percent":78.45,"light_raw":882,"light_avg":882.40,"light_raw_percent":78.46}
+
+--------------------------------------------------------------------------------
+4. TOPIC: farm/keep_alive  (esp32/status)
+--------------------------------------------------------------------------------
+- Hướng truyền: Uplink (ESP32 Heartbeat 5s & Broker Last Will LWT - MQTT QoS 0)
+[PAYLOAD MẪU THỰC TẾ KHI ONLINE]:
+{"status":"online","device":"ESP32_Farm","uptime":360}
+[PAYLOAD MẪU THỰC TẾ KHI OFFLINE - LWT]:
+{"status":"offline","device":"ESP32_Farm"}
+
+--------------------------------------------------------------------------------
+5. TOPIC: farm/control/pump  (esp32/relay/pump)
+--------------------------------------------------------------------------------
+- Hướng truyền: Downlink (Node-RED Scheduler / Dashboard / Bot -> ESP32, QoS 0)
+- Định dạng: Chuỗi văn bản thuần (Plain Text)
+[PAYLOAD MẪU THỰC TẾ]:
+ON
+hoặc
+OFF
+
+--------------------------------------------------------------------------------
+6. TOPIC: farm/control/led  (esp32/relay/grow_light)
+--------------------------------------------------------------------------------
+- Hướng truyền: Downlink (Node-RED Hysteresis & Photoperiod Engine / Dashboard / Bot -> ESP32, QoS 0)
+- Định dạng: Chuỗi văn bản thuần (Plain Text)
+[PAYLOAD MẪU THỰC TẾ]:
+ON
+hoặc
+OFF
+================================================================================

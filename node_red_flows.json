@@ -1,0 +1,1310 @@
+[
+  {
+    "id": "5c5eb8737ea4ad75",
+    "type": "tab",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "f4062702f5192dcb",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": true,
+        "reset": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#0094CE",
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-backgroundColor": {
+          "value": "#fafafa",
+          "edited": false
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-textColor": {
+          "value": "#1bbfff",
+          "edited": false
+        },
+        "group-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "widget-textColor": {
+          "value": "#111111",
+          "edited": false
+        },
+        "widget-backgroundColor": {
+          "value": "#0094ce",
+          "edited": false
+        },
+        "widget-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "Quản Lý Vườn Rau Thủy Canh",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "mqtt_local",
+    "type": "mqtt-broker",
+    "name": "Local MQTT Broker",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "",
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "tab_farm",
+    "type": "ui_tab",
+    "name": "Quản Lý Vườn Rau Thủy Canh",
+    "icon": "dashboard",
+    "order": 1
+  },
+  {
+    "id": "group_env",
+    "type": "ui_group",
+    "name": "Thông Số Môi Trường",
+    "tab": "tab_farm",
+    "order": 1,
+    "disp": true,
+    "width": 18,
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "group_ctrl",
+    "type": "ui_group",
+    "name": "Bảng Điều Khiển",
+    "tab": "tab_farm",
+    "order": 2,
+    "disp": true,
+    "width": 10,
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "e0b5f9042d4edd1f",
+    "type": "mqtt in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Nhiệt độ",
+    "topic": "farm/sensor/temp",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "mqtt_local",
+    "inputs": 0,
+    "x": 160,
+    "y": 260,
+    "wires": [
+      [
+        "909e85b45a85be7a",
+        "node_func_collect_db"
+      ]
+    ]
+  },
+  {
+    "id": "909e85b45a85be7a",
+    "type": "change",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Lấy temp",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.temperature",
+        "tot": "msg"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Nhiệt độ (°C)",
+        "tot": "str"
+      }
+    ],
+    "x": 420,
+    "y": 260,
+    "wires": [
+      [
+        "bc3da47d772d3288",
+        "3eb4adae7b935abd",
+        "chart_farm_telemetry"
+      ]
+    ]
+  },
+  {
+    "id": "bc3da47d772d3288",
+    "type": "ui_gauge",
+    "z": "5c5eb8737ea4ad75",
+    "name": "",
+    "group": "group_env",
+    "order": 1,
+    "width": 6,
+    "height": 6,
+    "gtype": "gage",
+    "title": "Nhiệt độ",
+    "label": "°C",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 50,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "30",
+    "seg2": "40",
+    "diff": false,
+    "className": "",
+    "x": 680,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "3eb4adae7b935abd",
+    "type": "switch",
+    "z": "5c5eb8737ea4ad75",
+    "name": "> 35°C",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "35",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 160,
+    "y": 500,
+    "wires": [
+      [
+        "5ff7a4937fb002a0",
+        "tg_alert_rate_limit"
+      ]
+    ]
+  },
+  {
+    "id": "5ff7a4937fb002a0",
+    "type": "change",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Tạo câu thông báo",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"Nhiệt độ QUÁ CAO: \" & $string(payload) & \" °C\"",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 420,
+    "y": 480,
+    "wires": [
+      [
+        "d58fd76c6d94e15b"
+      ]
+    ]
+  },
+  {
+    "id": "d58fd76c6d94e15b",
+    "type": "delay",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Giới hạn 5 giây",
+    "pauseType": "rate",
+    "timeout": "5",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "5",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": true,
+    "outputs": 1,
+    "x": 680,
+    "y": 480,
+    "wires": [
+      [
+        "0a4c3aa69f456041"
+      ]
+    ]
+  },
+  {
+    "id": "0a4c3aa69f456041",
+    "type": "ui_toast",
+    "z": "5c5eb8737ea4ad75",
+    "position": "top right",
+    "displayTime": "5",
+    "highlight": "",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "topic": "CẢNH BÁO!",
+    "name": "Cảnh báo nhiệt độ",
+    "x": 960,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "5a29f4dca9d5f167",
+    "type": "mqtt in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Độ ẩm",
+    "topic": "farm/sensor/humidity",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "mqtt_local",
+    "inputs": 0,
+    "x": 160,
+    "y": 320,
+    "wires": [
+      [
+        "d5e922bb07975837",
+        "node_func_collect_db"
+      ]
+    ]
+  },
+  {
+    "id": "d5e922bb07975837",
+    "type": "change",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Lấy hum",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.humidity",
+        "tot": "msg"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Độ ẩm (%)",
+        "tot": "str"
+      }
+    ],
+    "x": 420,
+    "y": 320,
+    "wires": [
+      [
+        "c5890c745e4d17f1",
+        "chart_farm_telemetry"
+      ]
+    ]
+  },
+  {
+    "id": "c5890c745e4d17f1",
+    "type": "ui_gauge",
+    "z": "5c5eb8737ea4ad75",
+    "name": "",
+    "group": "group_env",
+    "order": 2,
+    "width": 6,
+    "height": 6,
+    "gtype": "gage",
+    "title": "Độ ẩm",
+    "label": "%",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#ca3838",
+      "#e6e600",
+      "#00b500"
+    ],
+    "seg1": "40",
+    "seg2": "60",
+    "diff": false,
+    "className": "",
+    "x": 680,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "6226a93520e551d7",
+    "type": "mqtt in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Ánh sáng",
+    "topic": "farm/sensor/light",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "mqtt_local",
+    "inputs": 0,
+    "x": 160,
+    "y": 380,
+    "wires": [
+      [
+        "6a7ff65f3101e209",
+        "node_func_collect_db",
+        "node_dli_engine"
+      ]
+    ]
+  },
+  {
+    "id": "6a7ff65f3101e209",
+    "type": "change",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Lấy light_percent",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.light_percent",
+        "tot": "msg"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Ánh sáng (%)",
+        "tot": "str"
+      }
+    ],
+    "x": 420,
+    "y": 380,
+    "wires": [
+      [
+        "c22e6a7281d04106",
+        "chart_farm_telemetry"
+      ]
+    ]
+  },
+  {
+    "id": "c22e6a7281d04106",
+    "type": "ui_gauge",
+    "z": "5c5eb8737ea4ad75",
+    "name": "",
+    "group": "group_env",
+    "order": 3,
+    "width": 6,
+    "height": 6,
+    "gtype": "gage",
+    "title": "Ánh sáng",
+    "label": "%",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#000000",
+      "#e6e600",
+      "#ffaa00"
+    ],
+    "seg1": "30",
+    "seg2": "70",
+    "diff": false,
+    "className": "",
+    "x": 680,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "858d3d38d79e4bf1",
+    "type": "ui_switch",
+    "z": "5c5eb8737ea4ad75",
+    "name": "",
+    "label": "Đèn Quang Hợp",
+    "tooltip": "",
+    "group": "group_ctrl",
+    "order": 2,
+    "width": 5,
+    "height": 1,
+    "passthru": true,
+    "decouple": "false",
+    "topic": "farm/control/led",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "#2ecc71",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "#bdc3c7",
+    "animate": false,
+    "className": "",
+    "x": 680,
+    "y": 710,
+    "wires": [
+      [
+        "bc389f479df13ddf"
+      ]
+    ]
+  },
+  {
+    "id": "6e7b72059b393a25",
+    "type": "ui_switch",
+    "z": "5c5eb8737ea4ad75",
+    "name": "",
+    "label": "Máy Bơm",
+    "tooltip": "",
+    "group": "group_ctrl",
+    "order": 3,
+    "width": 5,
+    "height": 1,
+    "passthru": true,
+    "decouple": "false",
+    "topic": "farm/control/pump",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "#3498db",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "#bdc3c7",
+    "animate": false,
+    "className": "",
+    "x": 680,
+    "y": 940,
+    "wires": [
+      [
+        "5167edd21dd1b50d"
+      ]
+    ]
+  },
+  {
+    "id": "bc389f479df13ddf",
+    "type": "mqtt out",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Gửi lệnh LED",
+    "topic": "farm/control/led",
+    "qos": "0",
+    "retain": "false",
+    "broker": "mqtt_local",
+    "x": 960,
+    "y": 710,
+    "wires": []
+  },
+  {
+    "id": "5167edd21dd1b50d",
+    "type": "mqtt out",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Gửi lệnh Bơm",
+    "topic": "farm/control/pump",
+    "qos": "0",
+    "retain": "false",
+    "broker": "mqtt_local",
+    "x": 960,
+    "y": 940,
+    "wires": []
+  },
+  {
+    "id": "cc5232299949a4d2",
+    "type": "ui_template",
+    "z": "5c5eb8737ea4ad75",
+    "group": "group_ctrl",
+    "name": "",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "format": "<style>\n    /* 1. Nền trang tổng thể */\n    body {\n        background-color: #f0f7f4 !important;\n        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;\n    }\n\n    /* 2. Tùy chỉnh các khối thẻ tổng thể (Cards) */\n    md-card {\n        border-radius: 12px !important;\n        box-shadow: 0 4px 15px rgba(11, 163, 96, 0.08) !important;\n        background-color: #ffffff !important;\n        border: 1px solid #e2f0e9 !important;\n    }\n\n    /* 3. Đổi màu thanh Menu trên cùng */\n    md-toolbar {\n        background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%) !important;\n        color: white !important;\n        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;\n    }\n\n    /* 4. Định dạng lại Tiêu đề của các Group */\n    .nr-dashboard-theme .nr-dashboard-cardtitle {\n        color: #0ba360 !important;\n        font-weight: 700 !important;\n        text-transform: uppercase;\n        letter-spacing: 1px;\n        border-bottom: 2px dashed #3cba92;\n        padding-bottom: 6px;\n        margin-bottom: 8px;\n    }\n\n    /* 5. RÚT GỌN KHOẢNG TRỐNG GIỮA CÁC CHỨC NĂNG (COMPACT LAYOUT) */\n    #group_ctrl md-card {\n        margin: 3px 0 !important;\n        padding: 2px 4px !important;\n        border-radius: 8px !important;\n        box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;\n    }\n    #group_ctrl md-card-content {\n        padding: 0 !important;\n    }\n    #group_ctrl .nr-dashboard-template {\n        padding: 0 !important;\n    }\n    #group_ctrl .nr-dashboard-switch {\n        padding: 2px 8px !important;\n    }\n    #group_ctrl .nr-dashboard-button {\n        padding: 2px 4px !important;\n    }\n</style>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 160,
+    "y": 1570,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "q5_http_in",
+    "type": "http in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "API: Nhận Dữ Liệu (/api/environment)",
+    "url": "/api/environment",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 1450,
+    "wires": [
+      [
+        "q5_http_resp",
+        "q5_debug"
+      ]
+    ]
+  },
+  {
+    "id": "q5_http_resp",
+    "type": "http response",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Trả về 200 OK",
+    "statusCode": "200",
+    "headers": {},
+    "x": 450,
+    "y": 1450,
+    "wires": []
+  },
+  {
+    "id": "q5_debug",
+    "type": "debug",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Debug API: Môi Trường",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 1450,
+    "wires": []
+  },
+  {
+    "id": "chart_farm_telemetry",
+    "type": "ui_chart",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Biểu đồ Môi Trường Vườn Rau",
+    "group": "group_env",
+    "order": 4,
+    "width": 18,
+    "height": 7,
+    "label": "Biểu Đồ Theo Dõi Nhiệt Độ & Độ Ẩm Vườn Rau",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Đang thu thập dữ liệu từ cảm biến vườn rau...",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "1",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#ff3b30",
+      "#007aff",
+      "#ff9500",
+      "#34c759",
+      "#5856d6",
+      "#af52de",
+      "#ff2d55",
+      "#5ac8fa",
+      "#ffcc00"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 960,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_mqtt_keepalive",
+    "type": "mqtt in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Keep-Alive (ESP32)",
+    "topic": "farm/keep_alive",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "mqtt_local",
+    "inputs": 0,
+    "x": 160,
+    "y": 140,
+    "wires": [
+      [
+        "node_func_keepalive",
+        "node_trigger_keepalive"
+      ]
+    ]
+  },
+  {
+    "id": "node_func_keepalive",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Phân tích Keep-Alive",
+    "func": "let data = msg.payload;\nif (typeof data === \"string\") {\n    try { data = JSON.parse(data); } catch(e) {}\n}\n\n// 1. Ghi nhận dữ liệu khi nhận bản tin MQTT hoặc Watchdog\nif (data && typeof data === \"object\") {\n    if (data.status === \"online\") {\n        flow.set(\"esp32_online\", true);\n        flow.set(\"esp32_base_uptime\", Number(data.uptime) || 0);\n        flow.set(\"esp32_last_heartbeat\", Date.now());\n        global.set(\"farm_online\", true);\n    } else if (data.status === \"offline\") {\n        flow.set(\"esp32_online\", false);\n        global.set(\"farm_online\", false);\n    }\n}\n\n// 2. Hàm định dạng giờ phút giây\nfunction formatUptime(sec) {\n    let s = Math.max(0, Math.floor(Number(sec) || 0));\n    let hrs = Math.floor(s / 3600);\n    let mins = Math.floor((s % 3600) / 60);\n    let secs = s % 60;\n    let pad = (n) => (n < 10 ? \"0\" + n : \"\" + n);\n    return `${pad(hrs)} giờ ${pad(mins)} phút ${pad(secs)} giây`;\n}\n\nlet isOnline = flow.get(\"esp32_online\");\nlet lastHeartbeat = flow.get(\"esp32_last_heartbeat\") || 0;\nlet now = Date.now();\nlet elapsedSec = lastHeartbeat > 0 ? Math.floor((now - lastHeartbeat) / 1000) : 999;\n\n// Nếu quá 12 giây không nhận được tín hiệu nhịp tim -> Chuyển sang OFFLINE\nif (isOnline && elapsedSec > 12) {\n    isOnline = false;\n    flow.set(\"esp32_online\", false);\n    global.set(\"farm_online\", false);\n}\n\n// 3. Xuất giao diện thẻ HTML cập nhật từng 1 giây\nif (isOnline) {\n    let baseUptime = flow.get(\"esp32_base_uptime\") || 0;\n    let currentUptime = baseUptime + elapsedSec;\n    let uptimeStr = formatUptime(currentUptime);\n\n    msg.payload = `<div style=\"background:#e8f8f0;border:1.5px solid #2ecc71;border-radius:10px;padding:10px 12px;font-family:sans-serif;margin-top:8px;text-align:center;\">\n        <div style=\"display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;\">\n            <span style=\"display:inline-block;width:12px;height:12px;background:#2ecc71;border-radius:50%;box-shadow:0 0 8px #2ecc71;\"></span>\n            <strong style=\"color:#27ae60;font-size:14px;\">ESP32: ĐANG KẾT NỐI (ONLINE)</strong>\n        </div>\n        <div style=\"color:#2c3e50;font-size:13px;font-weight:600;background:#ffffff;padding:6px 8px;border-radius:6px;border:1px solid #d4efdf;\">\n            ⏱️ Uptime: <span style=\"color:#1b7a43;\">${uptimeStr}</span>\n        </div>\n        <div style=\"color:#7f8c8d;font-size:11px;margin-top:4px;\">\n            Heartbeat: 5s | LWT Active | Nhịp đếm: 1s\n        </div>\n    </div>`;\n} else {\n    msg.payload = `<div style=\"background:#fdeeed;border:1.5px solid #e74c3c;border-radius:10px;padding:10px 12px;font-family:sans-serif;margin-top:8px;text-align:center;\">\n        <div style=\"display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;\">\n            <span style=\"display:inline-block;width:12px;height:12px;background:#e74c3c;border-radius:50%;box-shadow:0 0 8px #e74c3c;\"></span>\n            <strong style=\"color:#c0392b;font-size:14px;\">ESP32: MẤT KẾT NỐI (OFFLINE)</strong>\n        </div>\n        <div style=\"color:#c0392b;font-size:12px;font-weight:bold;margin-top:4px;\">\n            ⚠️ Cảnh báo: Không nhận được Keep-Alive\n        </div>\n    </div>`;\n}\n\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 680,
+    "y": 140,
+    "wires": [
+      [
+        "ui_keepalive_badge"
+      ]
+    ]
+  },
+  {
+    "id": "node_trigger_keepalive",
+    "type": "trigger",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Watchdog 12s",
+    "op1": "",
+    "op2": "{\"status\":\"offline\"}",
+    "op1type": "nul",
+    "op2type": "json",
+    "duration": "12",
+    "extend": true,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "node_func_keepalive"
+      ]
+    ]
+  },
+  {
+    "id": "ui_keepalive_badge",
+    "type": "ui_template",
+    "z": "5c5eb8737ea4ad75",
+    "group": "group_ctrl",
+    "name": "Trạng thái & Uptime ESP32",
+    "order": 7,
+    "width": 10,
+    "height": 1,
+    "format": "<div ng-bind-html=\"msg.payload\"></div>",
+    "storeOutMessages": true,
+    "fwdInMessages": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_func_collect_db",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Database: Thu thập CSV",
+    "func": "// Thu thập dữ liệu 3 cảm biến thành bản ghi CSV & Lưu biến toàn cục\nlet db = context.get(\"db\") || {};\nif (msg.topic === \"farm/sensor/temp\") {\n    db.temp = msg.payload.temperature;\n    global.set(\"farm_temp\", db.temp);\n} else if (msg.topic === \"farm/sensor/humidity\") {\n    db.hum = msg.payload.humidity;\n    global.set(\"farm_hum\", db.hum);\n} else if (msg.topic === \"farm/sensor/light\") {\n    db.light = msg.payload.light_percent;\n    global.set(\"farm_light\", db.light);\n}\n\nif (db.temp !== undefined && db.hum !== undefined && db.light !== undefined) {\n    let now = new Date();\n    let timeStr = new Date(now.getTime() + 7 * 3600 * 1000).toISOString().replace(\"T\", \" \").substring(0, 19);\n    let csvRow = `${timeStr},${db.temp},${db.hum},${db.light}\\n`;\n    delete db.temp;\n    context.set(\"db\", db);\n    return { payload: csvRow };\n}\ncontext.set(\"db\", db);\nreturn null;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 160,
+    "y": 1310,
+    "wires": [
+      [
+        "node_file_db",
+        "node_debug_db"
+      ]
+    ]
+  },
+  {
+    "id": "node_file_db",
+    "type": "file",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Lưu sensor_database.csv",
+    "filename": "C:/Users/nguye/Downloads/Nhom1_IoT/Nhom1_IoT/sensor_database.csv",
+    "filenameType": "str",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 450,
+    "y": 1310,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_debug_db",
+    "type": "debug",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Database: Ghi nhận bản ghi",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 1310,
+    "wires": []
+  },
+  {
+    "id": "node_http_get_db",
+    "type": "http in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "GET /api/database",
+    "url": "/api/database",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 1380,
+    "wires": [
+      [
+        "node_read_file_db"
+      ]
+    ]
+  },
+  {
+    "id": "node_read_file_db",
+    "type": "file in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Đọc Database File",
+    "filename": "C:/Users/nguye/Downloads/Nhom1_IoT/Nhom1_IoT/sensor_database.csv",
+    "filenameType": "str",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "utf8",
+    "allProps": false,
+    "x": 450,
+    "y": 1380,
+    "wires": [
+      [
+        "node_resp_db"
+      ]
+    ]
+  },
+  {
+    "id": "node_resp_db",
+    "type": "http response",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Xuất CSV Database",
+    "statusCode": "200",
+    "headers": {
+      "Content-Type": "text/plain; charset=utf-8"
+    },
+    "x": 720,
+    "y": 1380,
+    "wires": []
+  },
+  {
+    "id": "tg_alert_rate_limit",
+    "type": "delay",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Rate-limit Telegram 30s",
+    "pauseType": "rate",
+    "timeout": "30",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "30",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": true,
+    "outputs": 1,
+    "x": 420,
+    "y": 540,
+    "wires": [
+      [
+        "tg_alert_func"
+      ]
+    ]
+  },
+  {
+    "id": "tg_alert_func",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Tạo tin nhắn Cảnh báo Quá nhiệt",
+    "func": "let temp = msg.payload;\nlet lastAlert = global.get(\"tg_last_overheat_alert\") || 0;\nlet now = Date.now();\n\n// Giới hạn tần suất: Chỉ gửi 1 lần mỗi 2 phút nếu nhiệt độ vẫn quá cao\nif (now - lastAlert < 120000) {\n    return null;\n}\nglobal.set(\"tg_last_overheat_alert\", now);\n\nlet hum = global.get(\"farm_hum\") || \"--\";\nlet light = global.get(\"farm_light\") || \"--\";\n\nmsg.url = \"https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage\";\nmsg.method = \"POST\";\nmsg.headers = { \"Content-Type\": \"application/json\" };\nmsg.payload = {\n    chat_id: \"YOUR_TELEGRAM_CHAT_ID\",\n    text: `🚨 *[CẢNH BÁO QUÁ NHIỆT VƯỜN RAU]*\\n\\n` +\n          `🌡️ Nhiệt độ hiện tại: *${temp} °C* (Vượt ngưỡng an toàn 35°C!)\\n` +\n          `💧 Độ ẩm: *${hum} %*\\n` +\n          `☀️ Ánh sáng: *${light} %*\\n\\n` +\n          `⚠️ *Hành động khuyến nghị:* Hãy kiểm tra làm mát hoặc gõ lệnh /bat_bom để tưới bổ sung!`,\n    parse_mode: \"Markdown\"\n};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 680,
+    "y": 540,
+    "wires": [
+      [
+        "tg_http_send"
+      ]
+    ]
+  },
+  {
+    "id": "tg_http_send",
+    "type": "http request",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Gửi Telegram Alert",
+    "method": "use",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "authType": "",
+    "x": 960,
+    "y": 540,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tg_mqtt_actuators",
+    "type": "mqtt in",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Theo dõi Lệnh Bơm & Đèn",
+    "topic": "farm/control/+",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "mqtt_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 1180,
+    "wires": [
+      [
+        "tg_func_save_state"
+      ]
+    ]
+  },
+  {
+    "id": "tg_func_save_state",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Cập nhật Trạng thái Actuator",
+    "func": "if (msg.topic === \"farm/control/led\") {\n    global.set(\"farm_led\", msg.payload);\n} else if (msg.topic === \"farm/control/pump\") {\n    global.set(\"farm_pump\", msg.payload);\n}\nreturn null;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 420,
+    "y": 1180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tg_poll_inject",
+    "type": "inject",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Polling Telegram (2s)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 1100,
+    "wires": [
+      [
+        "tg_get_updates_req"
+      ]
+    ]
+  },
+  {
+    "id": "tg_get_updates_req",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Tạo Request getUpdates",
+    "func": "let offset = global.get(\"tg_offset\") || 0;\nmsg.url = `https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/getUpdates?offset=${offset}&timeout=1`;\nmsg.method = \"GET\";\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 380,
+    "y": 1100,
+    "wires": [
+      [
+        "tg_http_poll"
+      ]
+    ]
+  },
+  {
+    "id": "tg_http_poll",
+    "type": "http request",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Gọi Telegram getUpdates",
+    "method": "use",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "authType": "",
+    "x": 600,
+    "y": 1100,
+    "wires": [
+      [
+        "tg_process_cmds"
+      ]
+    ]
+  },
+  {
+    "id": "tg_process_cmds",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Xử lý Lệnh Telegram",
+    "func": "let body = msg.payload;\nif (typeof body === \"string\") {\n    try { body = JSON.parse(body); } catch(e) { return null; }\n}\nif (!body || !body.ok || !body.result || body.result.length === 0) {\n    return null;\n}\n\nlet updates = body.result;\nlet maxUpdateId = 0;\nfor (let u of updates) {\n    if (u.update_id > maxUpdateId) {\n        maxUpdateId = u.update_id;\n    }\n}\nif (maxUpdateId > 0) {\n    global.set(\"tg_offset\", maxUpdateId + 1);\n}\n\nlet replyList = [];\nlet ledCmd = null;\nlet pumpCmd = null;\n\nfor (let u of updates) {\n    if (!u.message || !u.message.text) continue;\n\n    let chatId = u.message.chat.id;\n    let text = u.message.text.trim();\n    let lower = text.toLowerCase();\n    let replyText = \"\";\n\n    if (lower === \"/start\" || lower === \"/help\") {\n        replyText = `🌿 *HỆ THỐNG VƯỜN RAU THỦY CANH THÔNG MINH (NHÓM 1 IoT)*\\n\\n` +\n                    `Chào mừng bạn đến với kênh điều khiển & giám sát từ xa!\\n\\n` +\n                    `📋 *Danh sách lệnh điều khiển:*\\n` +\n                    `👉 */status* : Xem thông số môi trường & trạng thái tưới thích ứng\\n👉 */dli* : Xem tích lũy quang học DLI & trạng thái bù sáng\\n` +\n                    `👉 */demo* : Kích hoạt chế độ Demo(30s / lần)\\n` +\n                    `👉 */cay_non* : Đặt lịch cho Cây non (Mỗi 15 phút, tưới 10s)\\n` +\n                    `👉 */cay_lon* : Đặt lịch cho Cây lớn (Mỗi 1 giờ, tưới 15s)\\n` +\n                    `👉 */set_gio 1 30 15* : Tùy chỉnh (1h 30m, tưới trong 15s)\\n` +\n                    `👉 */bat_den* / */tat_den* : Bật/tắt Đèn quang hợp\\n` +\n                    `👉 */bat_bom* / */tat_bom* : Bật/tắt Máy bơm\\n\\n` +\n                    `_Cơ chế Ghi đè Khẩn cấp (>32°C) và Thích ứng Ngày/Đêm luôn chạy tự động!_`;\n    } else if (lower === \"/demo\" || lower === \"/demo30s\") {\n        flow.set(\"pump_mode\", \"demo_30s\");\n        flow.set(\"growth_stage\", \"demo\");\n        flow.set(\"pump_last_run\", Date.now());\n        replyText = `⚡ *ĐÃ KÍCH HOẠT CHẾ ĐỘ DEMO(30S / LẦN)!*\\n\\nMáy bơm sẽ tự động chạy trong 5 giây sau mỗi 30 giây để thuyết trình & chấm điểm!`;\n    } else if (lower === \"/cay_non\") {\n        flow.set(\"pump_mode\", \"custom_hm\");\n        flow.set(\"pump_hours\", 0);\n        flow.set(\"pump_mins\", 15);\n        flow.set(\"pump_duration_sec\", 10);\n        flow.set(\"growth_stage\", \"seedling\");\n        flow.set(\"pump_last_run\", Date.now());\n        replyText = `🌱 *ĐÃ CÀI ĐẶT LỊCH CÂY NON (RỄ NGẮN):*\\n\\n` +\n                    `⏱️ Chu kỳ: *Mỗi 15 phút*\\n` +\n                    `💧 Thời gian tưới: *10 giây / lần*\\n` +\n                    `💡 Giúp giữ ẩm liên tục cho mút xốp khi rễ chưa chạm đáy máng.`;\n    } else if (lower === \"/cay_lon\") {\n        flow.set(\"pump_mode\", \"custom_hm\");\n        flow.set(\"pump_hours\", 1);\n        flow.set(\"pump_mins\", 0);\n        flow.set(\"pump_duration_sec\", 15);\n        flow.set(\"growth_stage\", \"mature\");\n        flow.set(\"pump_last_run\", Date.now());\n        replyText = `🌿 *ĐÃ CÀI ĐẶT LỊCH CÂY LỚN (RỄ DÀI):*\\n\\n` +\n                    `⏱️ Chu kỳ: *Mỗi 1 giờ 0 phút*\\n` +\n                    `💧 Thời gian tưới: *15 giây / lần*\\n` +\n                    `💡 Bộ rễ rậm rạp tự giữ nước tốt, kéo dài thời gian nghỉ giúp rễ hô hấp sâu.`;\n    } else if (lower.startsWith(\"/set_gio\") || lower.startsWith(\"/set_bom\")) {\n        let parts = text.split(/\\s+/);\n        let h = parseInt(parts[1]) || 0;\n        let m = parseInt(parts[2]) || 0;\n        let d = parseInt(parts[3]) || 10;\n        if (h === 0 && m === 0) m = 1;\n        if (d <= 0) d = 10;\n        flow.set(\"pump_mode\", \"custom_hm\");\n        flow.set(\"pump_hours\", h);\n        flow.set(\"pump_mins\", m);\n        flow.set(\"pump_duration_sec\", d);\n        flow.set(\"growth_stage\", \"custom\");\n        flow.set(\"pump_last_run\", Date.now());\n        replyText = `⏱️ *ĐÃ CÀI ĐẶT THÀNH CÔNG:*\\nChu kỳ bơm: *Mỗi ${h} giờ ${m} phút*\\nThời gian tưới: *${d} giây / lần*!`;\n    } else if (lower === \"/dli\") {\n        let dli = global.get(\"farm_dli_accum\") || 12.3;\n        let target = 15.0;\n        let percent = Math.min(100, Math.round((dli / target) * 100));\n        let effHour = global.get(\"system_effective_hour\");\n        if (effHour === undefined) effHour = new Date().getHours();\n        let effMin = global.get(\"system_effective_min\");\n        if (effMin === undefined) effMin = new Date().getMinutes();\n        let timeStr = global.get(\"system_time_str\") || `${effHour}:${effMin}`;\n        let status = (dli >= target) ? \"✅ Đã đủ DLI (Tiết kiệm điện)\" : (effHour >= 17 ? \"💡 Đang bù sáng thông minh\" : \"☀️ Đang tích lũy quang học\");\n        \n        replyText = `🌱 *BÁO CÁO QUANG SINH HỌC DLI (DAILY LIGHT INTEGRAL)*\\n\\n` +\n                    `🕒 Giờ hệ thống: *${timeStr}*\\n` +\n                    `📊 Tích lũy hôm nay: *${dli.toFixed(1)} / ${target.toFixed(1)} mol/m²* (*${percent}%*)\\n` +\n                    `🌿 Trạng thái: *${status}*\\n\\n` +\n                    `💡 _Mục tiêu chuẩn cho rau xà lách thủy canh: 15.0 mol/m²/ngày. Tự động đánh giá lúc 17h00._`;\n    } else if (lower === \"/status\") {\n        let temp = global.get(\"farm_temp\");\n        let tempStr = (typeof temp === \"number\") ? `${temp.toFixed(1)} °C` : \"--\";\n        let hum = global.get(\"farm_hum\");\n        let humStr = (typeof hum === \"number\") ? `${hum.toFixed(1)} %` : \"--\";\n        let light = global.get(\"farm_light\");\n        let lightStr = (typeof light === \"number\") ? `${light.toFixed(1)} %` : \"--\";\n        \n        let isOnline = global.get(\"farm_online\");\n        let onlineStr = (isOnline === false) ? \"🔴 OFFLINE\" : \"🟢 ONLINE\";\n        let ledState = global.get(\"farm_led\") || \"OFF\";\n        let pumpState = global.get(\"farm_pump\") || \"OFF\";\n        let mode = flow.get(\"pump_mode\") || \"custom_hm\";\n        let h = flow.get(\"pump_hours\") || 1;\n        let m = flow.get(\"pump_mins\") || 0;\n        let d = flow.get(\"pump_duration_sec\") || 10;\n        let schedStr = (mode === \"demo_30s\") ? \"Demo (30s / lần)\" : `Mỗi ${h}h ${m}m (Tưới: ${d}s)`;\n\n        let envStatus = \"Bình thường\";\n        if (typeof temp === \"number\" && temp > 32) {\n            envStatus = \"🚨 *GHI ĐÈ KHẨN CẤP (>32°C)*: Ép bơm liên tục giải nhiệt bộ rễ & sục Oxy hòa tan (DO)\";\n        } else {\n            let effHour = global.get(\"system_effective_hour\");\n            if (effHour === undefined) effHour = new Date().getHours();\n            let isNight = (effHour >= 18 || effHour < 6);\n            let isDry = (typeof hum === \"number\") ? (hum < 50) : false;\n            \n            if (isNight) {\n                envStatus = \"🌙 Ban đêm (Cây nghỉ ngơi - Tự động giãn chu kỳ tiết kiệm điện)\";\n            } else if (isDry) {\n                envStatus = \"💧 Khô hanh (Độ ẩm < 50% - Tự động tăng tần suất tưới)\";\n            } else {\n                let lightVal = (typeof light === \"number\") ? light : 50;\n                if (lightVal >= 35) {\n                    envStatus = \"☀️ Ban ngày (Nắng tốt - Quang hợp mạnh mẽ)\";\n                } else if (lightVal <= 25) {\n                    envStatus = \"⛅ Ban ngày (Trời nhiều mây/âm u - Duy trì tưới tiêu chuẩn)\";\n                } else {\n                    envStatus = \"☀️ Ban ngày (Ánh sáng ổn định)\";\n                }\n            }\n        }\n\n        replyText = `📊 *BÁO CÁO MÔI TRƯỜNG & VẬN HÀNH THỜI GIAN THỰC*\\n\\n` +\n                    `📡 ESP32 Gateway: *${onlineStr}*\\n` +\n                    `🌡️ Nhiệt độ: *${tempStr}*\\n` +\n                    `💧 Độ ẩm: *${humStr}*\\n` +\n                    `☀️ Ánh sáng: *${lightStr}*\\n` +\n                    `💡 Đèn LED: *${ledState}* | 🌊 Máy bơm: *${pumpState}*\\n` +\n                    `⏱️ Lịch trình: *${schedStr}*\\n` +\n                    `🌿 Thích ứng môi trường: ${envStatus}\\n\\n` +\n                    `_Trạm quan trắc Vườn rau Thủy canh Nhóm 1 IoT_`;\n    } else if (lower === \"/bat_den\") {\n        ledCmd = { payload: \"ON\" };\n        global.set(\"farm_led\", \"ON\");\n        replyText = `💡 *Đã gửi lệnh:* BẬT Đèn quang hợp!`;\n    } else if (lower === \"/tat_den\") {\n        ledCmd = { payload: \"OFF\" };\n        global.set(\"farm_led\", \"OFF\");\n        replyText = `🌑 *Đã gửi lệnh:* TẮT Đèn quang hợp!`;\n    } else if (lower === \"/bat_bom\") {\n        pumpCmd = { payload: \"ON\" };\n        global.set(\"farm_pump\", \"ON\");\n        replyText = `🌊 *Đã gửi lệnh:* BẬT Máy bơm tuần hoàn dinh dưỡng!`;\n    } else if (lower === \"/tat_bom\") {\n        pumpCmd = { payload: \"OFF\" };\n        global.set(\"farm_pump\", \"OFF\");\n        replyText = `🛑 *Đã gửi lệnh:* TẮT Máy bơm tuần hoàn!`;\n    } else {\n        replyText = `❓ Lệnh không hợp lệ! Vui lòng gõ */status* hoặc */help* để xem danh sách lệnh.`;\n    }\n\n    if (replyText) {\n        replyList.push({\n            url: \"https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage\",\n            method: \"POST\",\n            headers: { \"Content-Type\": \"application/json\" },\n            payload: {\n                chat_id: chatId,\n                text: replyText,\n                parse_mode: \"Markdown\"\n            }\n        });\n    }\n}\n\nreturn [replyList, ledCmd, pumpCmd];",
+    "outputs": 3,
+    "noerr": 0,
+    "x": 840,
+    "y": 1100,
+    "wires": [
+      [
+        "tg_http_reply"
+      ],
+      [
+        "858d3d38d79e4bf1",
+        "bc389f479df13ddf"
+      ],
+      [
+        "6e7b72059b393a25",
+        "5167edd21dd1b50d"
+      ]
+    ]
+  },
+  {
+    "id": "tg_http_reply",
+    "type": "http request",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Gửi Trả lời Telegram",
+    "method": "use",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "authType": "",
+    "x": 1080,
+    "y": 1100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "pump_ticker_1s",
+    "type": "inject",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Ticker 1s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "tick",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 850,
+    "wires": [
+      [
+        "pump_sched_engine",
+        "node_func_keepalive",
+        "node_dli_engine"
+      ]
+    ]
+  },
+  {
+    "id": "pump_sched_engine",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Động cơ Lịch Bơm Thông Minh",
+    "func": "// =========================================================================\n// THUẬT TOÁN ĐIỀU KHIỂN LAI THÍCH ỨNG (HYBRID ADAPTIVE CONTROL ENGINE)\n// HỆ THỐNG THỦY CANH THÔNG MINH - NHÓM 1 IoT\n// =========================================================================\n\n// 0. Lấy trạng thái hiện tại từ flow context\nlet mode = flow.get(\"pump_mode\") || \"custom_hm\";\nlet customHours = flow.get(\"pump_hours\");\nif (customHours === undefined) customHours = 1;\nlet customMins = flow.get(\"pump_mins\");\nif (customMins === undefined) customMins = 0;\nlet pumpDurationSec = flow.get(\"pump_duration_sec\");\nif (pumpDurationSec === undefined) pumpDurationSec = 10;\nlet growthStage = flow.get(\"growth_stage\") || \"custom\";\n\nlet lastRun = flow.get(\"pump_last_run\") || (Date.now() - 25000);\nlet isPumping = flow.get(\"pump_is_pumping\") || false;\nlet pumpEndTime = flow.get(\"pump_end_time\") || 0;\n\n// 1. Nhận sự kiện từ Nút Demo(30s / lần) hoặc nút Xác Nhận từ UI\nif (msg.topic === \"set_mode\" && msg.payload === \"demo_30s\") {\n    mode = \"demo_30s\";\n    growthStage = \"demo\";\n    flow.set(\"pump_mode\", mode);\n    flow.set(\"growth_stage\", growthStage);\n    lastRun = Date.now();\n    flow.set(\"pump_last_run\", lastRun);\n} else if (msg.topic === \"set_time_hm\" && msg.payload) {\n    let h = parseInt(msg.payload.hours) || 0;\n    let m = parseInt(msg.payload.minutes) || 0;\n    let d = parseInt(msg.payload.duration) || 10;\n    let stage = msg.payload.stage || \"custom\";\n    if (h === 0 && m === 0) m = 1;\n    if (d <= 0) d = 5;\n    mode = \"custom_hm\";\n    customHours = h;\n    customMins = m;\n    pumpDurationSec = d;\n    growthStage = stage;\n    flow.set(\"pump_mode\", mode);\n    flow.set(\"pump_hours\", customHours);\n    flow.set(\"pump_mins\", customMins);\n    flow.set(\"pump_duration_sec\", pumpDurationSec);\n    flow.set(\"growth_stage\", growthStage);\n    lastRun = Date.now();\n    flow.set(\"pump_last_run\", lastRun);\n}\n\nlet now = Date.now();\nlet pumpCmd = null;\nlet tgAlert = null;\n\n// Đọc dữ liệu môi trường từ MQTT Global Context\nlet currentTemp = global.get(\"farm_temp\");\nlet currentHum = global.get(\"farm_hum\");\nlet currentLight = global.get(\"farm_light\");\n\n// =========================================================================\n// 2. TẦNG 1: CỜ NGẮT ƯU TIÊN KHẨN CẤP (SENSOR OVERRIDE / INTERRUPT)\n// ĐIỀU KIỆN: NHIỆT ĐỘ MÔI TRƯỜNG > 32°C (DHT22)\n// =========================================================================\n// Rễ thiếu oxy trong nước nóng sẽ dễ bị thối (Pythium). Nước ở đầu hồi về bồn\n// chứa phải có dòng chảy mạnh và liên tục để tản nhiệt và bổ sung Oxy hòa tan (DO).\nlet isOverheat = (typeof currentTemp === \"number\" && currentTemp > 32);\nlet wasOverheat = flow.get(\"pump_was_overheat\") || false;\n\nif (isOverheat) {\n    flow.set(\"pump_was_overheat\", true);\n    let lastOverrideState = flow.get(\"pump_override_state\");\n    let currentPumpState = global.get(\"farm_pump\") || \"OFF\";\n    \n    // Nếu chưa ở trạng thái ép bơm hoặc bơm đang bị tắt, kích hoạt ngay lập tức\n    if (lastOverrideState !== \"ON\" || currentPumpState !== \"ON\") {\n        flow.set(\"pump_override_state\", \"ON\");\n        global.set(\"farm_pump\", \"ON\");\n        pumpCmd = { payload: \"ON\" };\n        \n        let lastAlert = global.get(\"tg_last_override_alert\") || 0;\n        if (now - lastAlert > 60000) { // Giới hạn thông báo mỗi 60 giây tránh spam\n            global.set(\"tg_last_override_alert\", now);\n            tgAlert = {\n                url: \"https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage\",\n                method: \"POST\",\n                headers: { \"Content-Type\": \"application/json\" },\n                payload: {\n                    chat_id: \"YOUR_TELEGRAM_CHAT_ID\",\n                    text: `🚨 *[GHI ĐÈ KHẨN CẤP - GIẢI NHIỆT RỄ CÂY]*\\n\\n` +\n                          `🌡️ Nhiệt độ môi trường: *${currentTemp.toFixed(1)} °C* (> 32°C)!\\n` +\n                          `🌊 Kích hoạt *Cơ Chế Ngắt Ưu Tiên (Sensor Override)*: Tự động ép bật máy bơm liên tục 100% công suất để tản nhiệt mút ươm & bổ sung Oxy hòa tan (DO) cho dung dịch thủy canh!`,\n                    parse_mode: \"Markdown\"\n                }\n            };\n        }\n    }\n    \n    let payloadUi = {\n        modeTitle: (mode === \"demo_30s\") ? \"Demo (30s / lần)\" : `Mỗi ${customHours} giờ ${customMins} phút`,\n        pumpStateText: `🌊 ĐANG BƠM (Ghi đè: Nhiệt độ ${currentTemp.toFixed(1)}°C > 32°C)`,\n        statusColor: \"#c0392b\",\n        countdownText: `⚠️ Ép bơm liên tục giải nhiệt bộ rễ & sục Oxy hòa tan (DO)`,\n        envTagText: \"🚨 QUÁ NHIỆT > 32°C\",\n        envTagBg: \"#fadbd8\",\n        envTagCol: \"#c0392b\",\n        subInfo: `Nhiệt độ ${currentTemp.toFixed(1)}°C vượt ngưỡng an toàn! Nước đang hồi lưu liên tục để tránh thối rễ.`,\n        boxBg: \"#fef5e7\",\n        borderCol: \"#e67e22\"\n    };\n    return [{ payload: payloadUi }, pumpCmd, tgAlert];\n}\n\n// Nếu vừa thoát khỏi trạng thái quá nhiệt (Nhiệt độ đã hạ về <= 32°C)\nif (wasOverheat && !isOverheat) {\n    flow.set(\"pump_was_overheat\", false);\n    flow.set(\"pump_override_state\", \"OFF\");\n    flow.set(\"pump_is_pumping\", false);\n    flow.set(\"pump_last_run\", now);\n    global.set(\"farm_pump\", \"OFF\");\n    pumpCmd = { payload: \"OFF\" };\n    tgAlert = {\n        url: \"https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage\",\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        payload: {\n            chat_id: \"YOUR_TELEGRAM_CHAT_ID\",\n            text: `✅ *[NHIỆT ĐỘ ĐÃ AN TOÀN]*\\n\\n` +\n                  `🌡️ Nhiệt độ đã hạ về mức an toàn: *${currentTemp !== undefined ? currentTemp.toFixed(1) : \"<= 32\"} °C*.\\n` +\n                  `🔄 Hệ thống đã ngắt chế độ ép bơm khẩn cấp và quay trở lại chu kỳ tự động!`,\n            parse_mode: \"Markdown\"\n        }\n    };\n}\n\n// =========================================================================\n// 3. TẦNG 2 & 3: TÍNH TOÁN CHU KỲ NỀN & THÍCH ỨNG MÔI TRƯỜNG (BASELINE & ECO)\n// =========================================================================\nlet baseCycleSec = 30;\nlet activeDuration = 5;\nlet modeTitle = \"\";\n\nif (mode === \"demo_30s\") {\n    modeTitle = \"Demo (30s / lần)\";\n    baseCycleSec = 30;\n    activeDuration = 5;\n} else {\n    modeTitle = `Mỗi ${customHours} giờ ${customMins} phút`;\n    baseCycleSec = (customHours * 3600) + (customMins * 60);\n    if (baseCycleSec <= 0) baseCycleSec = 60;\n    activeDuration = pumpDurationSec;\n}\n\n// 3.1. Thích ứng Cường độ ánh sáng (Nhận biết Ngày và Đêm qua LDR)\n// Cây chỉ quang hợp khi có ánh sáng. Ban đêm rễ hô hấp nên giảm tần suất tưới để rễ hô hấp sâu và tiết kiệm điện.\nlet currentHour = global.get(\"system_effective_hour\");\nif (currentHour === undefined) currentHour = new Date().getHours();\n\n// Ban đêm phải được xác định chuẩn theo đồng hồ (từ 18h00 tối đến 06h00 sáng)\nlet isNight = (currentHour < 6 || currentHour >= 18);\n\nlet cycleSec = baseCycleSec;\nlet envTagText = \"☀️ Ban ngày\";\nlet envTagBg = \"#e8f8f5\";\nlet envTagCol = \"#16a085\";\nlet subInfo = \"\";\n\nif (mode !== \"demo_30s\") {\n    if (isNight) {\n        cycleSec = Math.round(baseCycleSec * 1.5); // Giãn chu kỳ nghỉ ban đêm 1.5x\n        envTagText = \"🌙 Ban đêm (Eco)\";\n        envTagBg = \"#ebf5fb\";\n        envTagCol = \"#2980b9\";\n        subInfo = `🌙 Ban đêm (${currentHour}h): Giãn chu kỳ nghỉ để tiết kiệm điện & rễ hô hấp sâu.`;\n    } else {\n        // Ban ngày (06h00 - 18h00)\n        cycleSec = baseCycleSec;\n        // =========================================================================\n        // THUẬT TOÁN HYSTERESIS (ĐIỆN ÁP TRỄ KÉP) CHỐNG NHIỄU CHẠNG VẠNG & MÂY CHE\n        // Ngưỡng Sáng: >= 35% | Ngưỡng Tối: <= 25% | Vùng trễ (25% - 35%): Giữ nguyên\n        // =========================================================================\n        let weatherState = flow.get(\"light_weather_state\") || \"sunny\";\n        if (typeof currentLight === \"number\") {\n            if (currentLight >= 35.0) {\n                weatherState = \"sunny\";\n            } else if (currentLight <= 25.0) {\n                weatherState = \"overcast\";\n            }\n            // Vùng trễ 25% - 35%: Giữ nguyên weatherState trước đó, triệt tiêu dao động biên!\n            flow.set(\"light_weather_state\", weatherState);\n        }\n\n        if (weatherState === \"overcast\") {\n            envTagText = \"⛅ Ban ngày (Thiếu sáng)\";\n            envTagBg = \"#fef9e7\";\n            envTagCol = \"#d35400\";\n            subInfo = `⛅ Ban ngày (${currentLight !== undefined ? currentLight.toFixed(0) + \"% sáng\" : \"Thiếu sáng\"}): Trời nhiều mây / âm u. Duy trì tưới tiêu chuẩn.`;\n        } else {\n            envTagText = \"☀️ Ban ngày (Quang hợp)\";\n            envTagBg = \"#e8f8f5\";\n            envTagCol = \"#16a085\";\n            subInfo = `☀️ Ban ngày (${currentLight !== undefined ? currentLight.toFixed(0) + \"% sáng\" : \"Đủ sáng\"}): Nắng tốt, kích thích quang hợp & hút khoáng.`;\n        }\n    }\n\n    // 3.2. Thích ứng Độ ẩm không khí (DHT22 < 50%)\n    // Độ ẩm thấp làm tăng tốc độ bốc hơi nước của cây -> Tự động tăng tần suất tưới\n    let isDryAir = (typeof currentHum === \"number\" && currentHum < 50);\n    if (isDryAir) {\n        cycleSec = Math.round(cycleSec * 0.75); // Rút ngắn thời gian nghỉ để tưới thường xuyên hơn\n        if (cycleSec < 60) cycleSec = 60;\n        envTagText = `💧 Bù ẩm (${currentHum.toFixed(0)}% RH)`;\n        envTagBg = \"#fef9e7\";\n        envTagCol = \"#d35400\";\n        subInfo += ` | 💧 Khô hanh: Tăng tần suất tưới bù ẩm!`;\n    }\n} else {\n    envTagText = \"⚡ Demo 30s\";\n    envTagBg = \"#fef9e7\";\n    envTagCol = \"#d35400\";\n    subInfo = \"Chế độ Demo kiểm tra hoạt động nhanh (30s/lần, tưới 5s).\";\n}\n\n// =========================================================================\n// 4. TIẾN HÀNH ĐÓNG / NGẮT RELAY BƠM THEO CHU KỲ\n// =========================================================================\nif (isPumping) {\n    if (now >= pumpEndTime) {\n        isPumping = false;\n        flow.set(\"pump_is_pumping\", false);\n        global.set(\"farm_pump\", \"OFF\");\n        pumpCmd = { payload: \"OFF\" }; // Ngắt bơm khi hoàn thành thời gian tưới\n    }\n} else {\n    let elapsed = Math.floor((now - lastRun) / 1000);\n    if (elapsed >= cycleSec) {\n        isPumping = true;\n        lastRun = now;\n        pumpEndTime = now + activeDuration * 1000;\n        flow.set(\"pump_is_pumping\", true);\n        flow.set(\"pump_last_run\", lastRun);\n        flow.set(\"pump_end_time\", pumpEndTime);\n        global.set(\"farm_pump\", \"ON\");\n        pumpCmd = { payload: \"ON\" }; // Bật bơm\n\n        // Gửi thông báo Telegram định kỳ khi bắt đầu tưới\n        let lastAutoMsg = global.get(\"tg_last_auto_msg\") || 0;\n        if (now - lastAutoMsg > 25000) {\n            global.set(\"tg_last_auto_msg\", now);\n            tgAlert = {\n                url: \"https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage\",\n                method: \"POST\",\n                headers: { \"Content-Type\": \"application/json\" },\n                payload: {\n                    chat_id: \"YOUR_TELEGRAM_CHAT_ID\",\n                    text: `🌊 *[LỊCH BƠM TỰ ĐỘNG]* Kích hoạt tưới theo *${modeTitle}* (tưới trong ${activeDuration} giây)!`,\n                    parse_mode: \"Markdown\"\n                }\n            };\n        }\n    }\n}\n\n// =========================================================================\n// 5. ĐỊNH DẠNG HIỂN THỊ UI & ĐẾM NGƯỢC TỪNG GIÂY\n// =========================================================================\nfunction formatTime(s) {\n    let hrs = Math.floor(s / 3600);\n    let mins = Math.floor((s % 3600) / 60);\n    let secs = s % 60;\n    let pad = (n) => (n < 10 ? \"0\" + n : n);\n    if (hrs > 0) return `${hrs}h ${pad(mins)}m ${pad(secs)}s`;\n    if (mins > 0) return `${pad(mins)}m ${pad(secs)}s`;\n    return `${secs}s`;\n}\n\nlet countdownText = \"\";\nlet pumpStateText = \"\";\nlet statusColor = \"#7f8c8d\";\nlet boxBg = \"#f4fbf7\";\nlet borderCol = \"#27ae60\";\n\nlet isManualOn = (global.get(\"farm_pump\") === \"ON\");\n\nif (isPumping) {\n    let remainPump = Math.max(0, Math.ceil((pumpEndTime - now) / 1000));\n    pumpStateText = `🌊 ĐANG BƠM (còn ${remainPump}s)`;\n    statusColor = \"#2980b9\";\n    countdownText = `⏳ Đang tuần hoàn dinh dưỡng... (Tổng: ${activeDuration}s)`;\n    boxBg = \"#e8f4f8\";\n    borderCol = \"#3498db\";\n} else if (isManualOn) {\n    pumpStateText = `🌊 ĐANG BƠM (Bật thủ công)`;\n    statusColor = \"#2980b9\";\n    countdownText = `💡 Máy bơm đang được mở bằng tay`;\n    boxBg = \"#e8f4f8\";\n    borderCol = \"#3498db\";\n} else {\n    pumpStateText = `🛑 Đang dừng (Đang nghỉ)`;\n    statusColor = \"#7f8c8d\";\n    let elapsed = Math.floor((now - lastRun) / 1000);\n    let remSec = Math.max(0, cycleSec - elapsed);\n    let remStr = formatTime(remSec);\n    countdownText = `⏳ Lần bơm tới: còn ${remStr} (Tưới: ${activeDuration}s)`;\n    if (mode === \"demo_30s\") {\n        boxBg = \"#fef9e7\";\n        borderCol = \"#f39c12\";\n    }\n}\n\nlet payloadUi = {\n    modeTitle: modeTitle,\n    pumpStateText: pumpStateText,\n    statusColor: statusColor,\n    countdownText: countdownText,\n    envTagText: envTagText,\n    envTagBg: envTagBg,\n    envTagCol: envTagCol,\n    subInfo: subInfo,\n    boxBg: boxBg,\n    borderCol: borderCol\n};\n\nreturn [{ payload: payloadUi }, pumpCmd, tgAlert];",
+    "outputs": 3,
+    "noerr": 0,
+    "x": 420,
+    "y": 910,
+    "wires": [
+      [
+        "pump_display_status"
+      ],
+      [
+        "6e7b72059b393a25",
+        "5167edd21dd1b50d"
+      ],
+      [
+        "tg_http_reply"
+      ]
+    ]
+  },
+  {
+    "id": "pump_input_hm",
+    "type": "ui_template",
+    "z": "5c5eb8737ea4ad75",
+    "group": "group_ctrl",
+    "name": "Nhập Giờ và Phút",
+    "order": 4,
+    "width": 10,
+    "height": 3,
+    "format": "<div style=\"background:#ffffff; border:1px solid #d5dbdb; border-radius:8px; padding:6px 10px; font-family:sans-serif;\">\n    <div style=\"font-size:12px; font-weight:700; color:#2c3e50; margin-bottom:5px;\">Chu kỳ lặp lại</div>\n\n    <!-- Chỉnh Giờ và Phút -->\n    <div style=\"display:flex; align-items:center; gap:6px; margin-bottom:5px;\">\n        <div style=\"display:flex; align-items:center; justify-content:center; background:#f8faf9; border:1.5px solid #2ecc71; border-radius:6px; padding:3px 6px; flex:1;\">\n            <input type=\"number\" min=\"0\" max=\"24\" ng-model=\"hours\" \n                   style=\"width:36px; border:none; background:transparent; font-size:14px; font-weight:bold; color:#1b7a43; text-align:center; outline:none;\">\n            <span style=\"font-size:11px; color:#555; margin-left:3px; font-weight:600;\">giờ</span>\n        </div>\n        <div style=\"display:flex; align-items:center; justify-content:center; background:#f8faf9; border:1.5px solid #2ecc71; border-radius:6px; padding:3px 6px; flex:1;\">\n            <input type=\"number\" min=\"0\" max=\"59\" ng-model=\"mins\" \n                   style=\"width:36px; border:none; background:transparent; font-size:14px; font-weight:bold; color:#1b7a43; text-align:center; outline:none;\">\n            <span style=\"font-size:11px; color:#555; margin-left:3px; font-weight:600;\">phút</span>\n        </div>\n    </div>\n\n    <!-- Set thời gian tưới cho 1 lần bơm -->\n    <div style=\"display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; background:#fdfefe; border:1px dashed #2ecc71; border-radius:6px; padding:3px 8px;\">\n        <span style=\"font-size:11px; font-weight:600; color:#2c3e50;\">Thời gian tưới:</span>\n        <div style=\"display:flex; align-items:center;\">\n            <input type=\"number\" min=\"1\" max=\"300\" ng-model=\"duration\" \n                   style=\"width:40px; border:1px solid #ced4da; border-radius:4px; background:#fff; font-size:13px; font-weight:bold; color:#2980b9; text-align:center; padding:1px 3px; outline:none;\">\n            <span style=\"font-size:11px; color:#555; margin-left:3px; font-weight:600;\">giây</span>\n        </div>\n    </div>\n\n    <!-- Nút Xác Nhận -->\n    <button type=\"button\" ng-click=\"confirmTime()\" \n            style=\"width:100%; background:#27ae60; color:#ffffff; border:none; border-radius:6px; padding:6px; font-size:12px; font-weight:bold; cursor:pointer; box-shadow:0 1px 3px rgba(39,174,96,0.25); display:flex; align-items:center; justify-content:center; gap:4px;\">\n        <span>✓</span> Xác Nhận\n    </button>\n</div>\n<script>\n(function(scope) {\n    scope.hours = 1;\n    scope.mins = 0;\n    scope.duration = 10;\n\n    scope.confirmTime = function() {\n        var h = parseInt(scope.hours);\n        if (isNaN(h) || h < 0) h = 0;\n        var m = parseInt(scope.mins);\n        if (isNaN(m) || m < 0) m = 0;\n        var d = parseInt(scope.duration);\n        if (isNaN(d) || d <= 0) d = 10;\n        if (h === 0 && m === 0) m = 1;\n        scope.send({\n            topic: \"set_time_hm\",\n            payload: { hours: h, minutes: m, duration: d }\n        });\n    };\n})(scope);\n</script>",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 160,
+    "y": 910,
+    "wires": [
+      [
+        "pump_sched_engine"
+      ]
+    ]
+  },
+  {
+    "id": "pump_display_status",
+    "type": "ui_template",
+    "z": "5c5eb8737ea4ad75",
+    "group": "group_ctrl",
+    "name": "Hiển thị Chế độ & Đếm ngược",
+    "order": 5,
+    "width": 10,
+    "height": 2,
+    "format": "<div style=\"background:{{msg.payload.boxBg || '#f4fbf7'}}; border:1.5px solid {{msg.payload.borderCol || '#27ae60'}}; border-radius:8px; padding:6px 10px; font-family:sans-serif;\">\n    <div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;\">\n        <span style=\"font-size:11px; color:#2c3e50;\">Chế độ đang chạy: <b>{{msg.payload.modeTitle || 'Mỗi 1 giờ 0 phút'}}</b></span>\n        <span style=\"font-size:9px; font-weight:bold; padding:1px 6px; border-radius:8px; background:{{msg.payload.envTagBg || '#e8f8f5'}}; color:{{msg.payload.envTagCol || '#16a085'}};\">\n            {{msg.payload.envTagText || '☀️ Ngày'}}\n        </span>\n    </div>\n    <div style=\"font-size:11px; margin-bottom:3px; color:#2c3e50;\">\n        Trạng thái: <b style=\"color:{{msg.payload.statusColor || '#7f8c8d'}};\">{{msg.payload.pumpStateText || '🛑 Đang dừng (Đang nghỉ)'}}</b>\n    </div>\n    <div style=\"font-size:11px; color:#333; font-weight:500;\">\n        {{msg.payload.countdownText || '⏳ Đang tính toán...'}}\n    </div>\n    <div ng-if=\"msg.payload.subInfo\" style=\"font-size:10px; color:#555; border-top:1px dashed #d5dbdb; padding-top:3px; margin-top:3px; line-height:1.3;\">\n        💡 {{msg.payload.subInfo}}\n    </div>\n</div>",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 870,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_rtc_clock",
+    "type": "ui_template",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Đồng Hồ Thời Gian Thực & Múi Giờ",
+    "group": "group_ctrl",
+    "order": 1,
+    "width": 10,
+    "height": 2,
+    "format": "<div style=\"background:#1a252f; border:1px solid #34495e; border-radius:8px; padding:6px 10px; font-family:'Courier New', monospace; color:#ecf0f1; box-shadow:0 2px 4px rgba(0,0,0,0.15);\">\n    <!-- Top row: Header & Timezone & Edit Button -->\n    <div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-family:sans-serif;\">\n        <div style=\"display:flex; align-items:center; gap:5px;\">\n            <span style=\"font-size:12px;\">🕒</span>\n            <span style=\"font-size:11px; font-weight:bold; color:#1abc9c; letter-spacing:0.5px;\">ĐỒNG HỒ HỆ THỐNG</span>\n        </div>\n        <div style=\"display:flex; align-items:center; gap:4px;\">\n            <select ng-model=\"tzOffset\" ng-change=\"changeTz()\" \n                    style=\"background:#2c3e50; color:#ecf0f1; border:1px solid #465c71; border-radius:4px; padding:1px 4px; font-size:10px; outline:none; cursor:pointer;\">\n                <option value=\"7\">GMT+7 (VN)</option>\n                <option value=\"0\">GMT+0 (UTC)</option>\n                <option value=\"8\">GMT+8 (SG)</option>\n                <option value=\"9\">GMT+9 (JP)</option>\n            </select>\n            <button type=\"button\" ng-click=\"toggleEdit()\" \n                    style=\"background:{{isEditing ? '#c0392b' : '#27ae60'}}; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:10px; font-weight:bold; cursor:pointer;\">\n                {{isEditing ? '✕ Đóng' : '✏️ Chỉnh giờ'}}\n            </button>\n        </div>\n    </div>\n\n    <!-- State 1: Normal Clock Display (When NOT editing) -->\n    <div ng-show=\"!isEditing\" style=\"display:flex; justify-content:space-between; align-items:center;\">\n        <div>\n            <div style=\"font-size:22px; font-weight:bold; color:#2ecc71; letter-spacing:1.5px; text-shadow:0 0 6px rgba(46,204,113,0.3); line-height:1.1;\">\n                {{clockTime}}\n            </div>\n            <div style=\"font-size:10px; color:#bdc3c7; font-family:sans-serif; margin-top:2px;\">\n                {{clockDate}}\n            </div>\n        </div>\n        <div style=\"text-align:right; font-family:sans-serif;\">\n            <span style=\"display:inline-block; font-size:9px; font-weight:bold; padding:2px 6px; border-radius:8px; background:{{modeBadgeBg}}; color:{{modeBadgeCol}};\">\n                {{modeBadgeText}}\n            </span>\n        </div>\n    </div>\n\n    <!-- State 2: Edit Time Controls (When EDITING) -->\n    <div ng-show=\"isEditing\" style=\"font-family:sans-serif; padding-top:2px;\">\n        <div style=\"display:flex; align-items:center; gap:4px; margin-bottom:3px;\">\n            <div style=\"display:flex; align-items:center; background:#2c3e50; border:1.5px solid #2ecc71; border-radius:6px; padding:2px 4px;\">\n                <input type=\"number\" min=\"0\" max=\"23\" ng-model=\"form.hour\" title=\"Giờ (0-23)\"\n                       style=\"width:34px; background:transparent; color:#2ecc71; border:none; font-size:16px; font-weight:bold; text-align:center; outline:none;\">\n                <span style=\"color:#2ecc71; font-weight:bold; margin:0 2px;\">:</span>\n                <input type=\"number\" min=\"0\" max=\"59\" ng-model=\"form.min\" title=\"Phút (0-59)\"\n                       style=\"width:34px; background:transparent; color:#2ecc71; border:none; font-size:16px; font-weight:bold; text-align:center; outline:none;\">\n                <span style=\"color:#2ecc71; font-weight:bold; margin:0 2px;\">:</span>\n                <input type=\"number\" min=\"0\" max=\"59\" ng-model=\"form.sec\" title=\"Giây (0-59)\"\n                       style=\"width:34px; background:transparent; color:#2ecc71; border:none; font-size:16px; font-weight:bold; text-align:center; outline:none;\">\n            </div>\n            <button type=\"button\" ng-click=\"applyCustomTime()\" \n                    style=\"flex:1; background:#27ae60; color:#fff; border:none; border-radius:6px; padding:6px 6px; font-size:11px; font-weight:bold; cursor:pointer; white-space:nowrap;\">\n                ✓ Áp Dụng\n            </button>\n            <button type=\"button\" ng-click=\"resetToRealTime()\" \n                    style=\"flex:1; background:#e67e22; color:#fff; border:none; border-radius:6px; padding:6px 6px; font-size:11px; font-weight:bold; cursor:pointer; white-space:nowrap;\">\n                ↺ Giờ Thực\n            </button>\n        </div>\n        <div style=\"font-size:9px; color:#bdc3c7;\">\n            Chỉnh Giờ : Phút : Giây rồi bấm [✓ Áp Dụng]\n        </div>\n    </div>\n</div>\n<script>\n(function(scope) {\n    scope.tzOffset = \"7\";\n    scope.isCustom = false;\n    scope.isEditing = false;\n    \n    scope.customHour = 13;\n    scope.customMin = 0;\n    scope.customSec = 0;\n\n    scope.form = {\n        hour: 13,\n        min: 0,\n        sec: 0\n    };\n\n    scope.modeBadgeText = \"🟢 Thực\";\n    scope.modeBadgeBg = \"#145a32\";\n    scope.modeBadgeCol = \"#2ecc71\";\n\n    var dayNames = [\"Chủ Nhật\", \"Thứ Hai\", \"Thứ Ba\", \"Thứ Tư\", \"Thứ Năm\", \"Thứ Sáu\", \"Thứ Bảy\"];\n    function pad(n) { return (n < 10 ? \"0\" + n : n); }\n\n    function updateClock() {\n        var h, m, s, d;\n\n        if (scope.isCustom) {\n            h = scope.customHour;\n            m = scope.customMin;\n            s = scope.customSec;\n            scope.modeBadgeText = \"⚙️ Đã chỉnh \" + pad(h) + \":\" + pad(m);\n            scope.modeBadgeBg = \"#7d6608\";\n            scope.modeBadgeCol = \"#f1c40f\";\n            d = new Date();\n        } else {\n            d = new Date();\n            var utc = d.getTime() + (d.getTimezoneOffset() * 60000);\n            var targetTime = new Date(utc + (3600000 * parseFloat(scope.tzOffset)));\n            h = targetTime.getHours();\n            m = targetTime.getMinutes();\n            s = targetTime.getSeconds();\n            scope.modeBadgeText = \"🟢 Thực\";\n            scope.modeBadgeBg = \"#145a32\";\n            scope.modeBadgeCol = \"#2ecc71\";\n            d = targetTime;\n        }\n\n        scope.clockTime = pad(h) + \":\" + pad(m) + \":\" + pad(s);\n        var dayName = dayNames[d.getDay()];\n        scope.clockDate = dayName + \", \" + pad(d.getDate()) + \"/\" + pad(d.getMonth() + 1) + \"/\" + d.getFullYear();\n\n        scope.send({\n            topic: \"system_clock\",\n            payload: {\n                hour: h,\n                minute: m,\n                second: s,\n                timeStr: scope.clockTime,\n                dateStr: scope.clockDate,\n                isSimulated: scope.isCustom,\n                tzOffset: parseFloat(scope.tzOffset)\n            }\n        });\n    }\n\n    var timer = setInterval(function() {\n        if (scope.isCustom) {\n            scope.customSec++;\n            if (scope.customSec >= 60) {\n                scope.customSec = 0;\n                scope.customMin++;\n                if (scope.customMin >= 60) {\n                    scope.customMin = 0;\n                    scope.customHour = (scope.customHour + 1) % 24;\n                }\n            }\n        }\n        if (!scope.$$phase) {\n            scope.$apply(updateClock);\n        } else {\n            updateClock();\n        }\n    }, 1000);\n\n    scope.$on('$destroy', function() {\n        if (timer) clearInterval(timer);\n    });\n\n    scope.toggleEdit = function() {\n        scope.isEditing = !scope.isEditing;\n        if (scope.isEditing) {\n            if (scope.isCustom) {\n                scope.form.hour = scope.customHour;\n                scope.form.min = scope.customMin;\n                scope.form.sec = scope.customSec;\n            } else {\n                var d = new Date();\n                var utc = d.getTime() + (d.getTimezoneOffset() * 60000);\n                var targetTime = new Date(utc + (3600000 * parseFloat(scope.tzOffset)));\n                scope.form.hour = targetTime.getHours();\n                scope.form.min = targetTime.getMinutes();\n                scope.form.sec = targetTime.getSeconds();\n            }\n        }\n    };\n\n    scope.changeTz = function() {\n        scope.isCustom = false;\n        scope.isEditing = false;\n        updateClock();\n    };\n\n    scope.applyCustomTime = function() {\n        var h = parseInt(scope.form.hour, 10);\n        var m = parseInt(scope.form.min, 10);\n        var s = parseInt(scope.form.sec, 10);\n        if (isNaN(h) || h < 0) h = 0;\n        if (h > 23) h = 23;\n        if (isNaN(m) || m < 0) m = 0;\n        if (m > 59) m = 59;\n        if (isNaN(s) || s < 0) s = 0;\n        if (s > 59) s = 59;\n\n        scope.form.hour = h;\n        scope.form.min = m;\n        scope.form.sec = s;\n\n        scope.customHour = h;\n        scope.customMin = m;\n        scope.customSec = s;\n        scope.isCustom = true;\n        scope.isEditing = false;\n        updateClock();\n    };\n\n    scope.resetToRealTime = function() {\n        scope.isCustom = false;\n        scope.isEditing = false;\n        updateClock();\n    };\n\n    updateClock();\n})(scope);\n</script>",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 160,
+    "y": 680,
+    "wires": [
+      [
+        "node_dli_engine",
+        "pump_sched_engine"
+      ]
+    ]
+  },
+  {
+    "id": "node_dli_engine",
+    "type": "function",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Động cơ Bù Sáng Hysteresis",
+    "func": "// =========================================================================\n// THUẬT TOÁN ĐIỀU KHIỂN CHIẾU SÁNG BỔ SUNG THÍCH ỨNG (HYSTERESIS & QUANG KỲ)\n// PHƯƠNG ÁN A: DỰA TRÊN CẢM BIẾN LDR & DẢI TRỄ CHỐNG RUNG RELAY\n// HỆ THỐNG THỦY CANH THÔNG MINH - NHÓM 1 IoT\n// =========================================================================\n\nlet now = Date.now();\n\n// 1. Nhận dữ liệu giờ từ Đồng Hồ Hệ Thống\nif (msg.topic === \"system_clock\" && msg.payload) {\n    global.set(\"system_effective_hour\", msg.payload.hour);\n    global.set(\"system_effective_min\", msg.payload.minute);\n    global.set(\"system_is_simulated\", msg.payload.isSimulated);\n    global.set(\"system_time_str\", msg.payload.timeStr);\n}\n\n// 2. Nhận dữ liệu cảm biến ánh sáng từ ESP32 (qua MQTT farm/sensor/light)\nif (msg.topic === \"farm/sensor/light\" && msg.payload) {\n    if (typeof msg.payload.light_percent === \"number\") {\n        global.set(\"farm_light\", msg.payload.light_percent);\n    }\n}\n\nlet effHour = global.get(\"system_effective_hour\");\nif (effHour === undefined) effHour = new Date().getHours();\nlet effMin = global.get(\"system_effective_min\");\nif (effMin === undefined) effMin = new Date().getMinutes();\n\nlet lightPercent = global.get(\"farm_light\");\nif (lightPercent === undefined) lightPercent = 50.0;\n\n// Khung giờ quang kỳ chuẩn cho rau ăn lá (06h00 - 18h00: Pha sáng, 18h00 - 06h00: Pha tối)\nlet isDayTime = (effHour >= 6 && effHour < 18);\nlet isNightTime = !isDayTime;\n\n// =========================================================================\n// 3. THUẬT TOÁN ĐIỀU KHIỂN HYSTERESIS (DẢI TRỄ 25% - 35%)\n// =========================================================================\nlet ledCmd = null;\nlet tgAlert = null;\n\n// Lấy trạng thái đèn tự động hiện tại trong flow\nlet autoLedState = flow.get(\"auto_led_state\") || \"OFF\";\n\n// Xử lý nút test nhanh từ UI\nif (msg.topic === \"trigger_light_test\") {\n    let testActive = flow.get(\"light_test_active\") || false;\n    if (!testActive) {\n        flow.set(\"light_test_active\", true);\n        flow.set(\"light_test_end\", now + 30000);\n        autoLedState = \"ON\";\n        flow.set(\"auto_led_state\", \"ON\");\n        global.set(\"farm_led\", \"ON\");\n        ledCmd = { payload: \"ON\" };\n    }\n}\n\nlet testActive = flow.get(\"light_test_active\") || false;\nlet testEnd = flow.get(\"light_test_end\") || 0;\nif (testActive && now >= testEnd) {\n    flow.set(\"light_test_active\", false);\n    testActive = false;\n    autoLedState = \"OFF\";\n    flow.set(\"auto_led_state\", \"OFF\");\n    global.set(\"farm_led\", \"OFF\");\n    ledCmd = { payload: \"OFF\" };\n}\n\nif (!testActive) {\n    if (isDayTime) {\n        // BAN NGÀY (06h00 - 18h00): ÁP DỤNG HYSTERESIS 25% - 35%\n        // - Dưới 25%: Trời âm u/nhiều mây -> BẬT đèn bù quang năng\n        // - Trên 35%: Đủ sáng tự nhiên -> TẮT đèn tiết kiệm điện\n        // - Từ 25% đến 35%: Giữ nguyên trạng thái cũ (Dải trễ chống rung rơ-le)\n        if (lightPercent < 25.0) {\n            if (autoLedState !== \"ON\") {\n                autoLedState = \"ON\";\n                flow.set(\"auto_led_state\", \"ON\");\n                global.set(\"farm_led\", \"ON\");\n                ledCmd = { payload: \"ON\" };\n            }\n        } else if (lightPercent > 35.0) {\n            if (autoLedState !== \"OFF\") {\n                autoLedState = \"OFF\";\n                flow.set(\"auto_led_state\", \"OFF\");\n                global.set(\"farm_led\", \"OFF\");\n                ledCmd = { payload: \"OFF\" };\n            }\n        }\n    } else {\n        // BAN ĐÊM (18h00 - 06h00): KHÓA CỨNG TẮT ĐÈN (Pha tối sinh học cho rau)\n        if (autoLedState !== \"OFF\") {\n            autoLedState = \"OFF\";\n            flow.set(\"auto_led_state\", \"OFF\");\n            global.set(\"farm_led\", \"OFF\");\n            ledCmd = { payload: \"OFF\" };\n        }\n    }\n}\n\n// =========================================================================\n// 4. TẠO DỮ LIỆU HIỂN THỊ LÊN THẺ CHIẾU SÁNG BỔ SUNG TRÊN DASHBOARD\n// =========================================================================\nlet badgeText = \"\";\nlet badgeBg = \"\";\nlet badgeCol = \"\";\nlet barCol = \"\";\nlet statusDesc = \"\";\n\nif (testActive) {\n    let remSec = Math.max(0, Math.ceil((testEnd - now) / 1000));\n    badgeText = `⚡ Test đèn (${remSec}s)`;\n    badgeBg = \"#fef9e7\";\n    badgeCol = \"#d35400\";\n    barCol = \"#f39c12\";\n    statusDesc = \"Đang chạy chế độ test cưỡng bức đèn Grow Light.\";\n} else if (isNightTime) {\n    badgeText = \"🌙 Pha tối (Nghỉ ngơi)\";\n    badgeBg = \"#f4ecf7\";\n    badgeCol = \"#8e44ad\";\n    barCol = \"#95a5a6\";\n    statusDesc = `Ban đêm (${effHour}h): Khóa tắt đèn cho rễ và lá hô hấp sâu & phân chia tế bào.`;\n} else {\n    // Ban ngày\n    if (autoLedState === \"ON\") {\n        badgeText = \"💡 Bù sáng (< 25%)\";\n        badgeBg = \"#fef9e7\";\n        badgeCol = \"#d35400\";\n        barCol = \"#e67e22\";\n        statusDesc = `Trời âm u / che bóng (${lightPercent.toFixed(1)}% < 25%). Đang tự động bật đèn Grow.`;\n    } else if (lightPercent > 35.0) {\n        badgeText = \"☀️ Đủ sáng (> 35%)\";\n        badgeBg = \"#eafaf1\";\n        badgeCol = \"#27ae60\";\n        barCol = \"#2ecc71\";\n        statusDesc = `Ánh sáng tự nhiên dồi dào (${lightPercent.toFixed(1)}% > 35%). Tắt đèn tiết kiệm 100% điện.`;\n    } else {\n        badgeText = \"⚖️ Dải trễ (25-35%)\";\n        badgeBg = \"#ebf5fb\";\n        badgeCol = \"#2980b9\";\n        barCol = \"#3498db\";\n        statusDesc = `Ánh sáng trong vùng dải trễ ổn định (${lightPercent.toFixed(1)}%). Duy trì đèn ${autoLedState} chống rung relay.`;\n    }\n}\n\nlet payloadUi = {\n    lightPercent: lightPercent.toFixed(1),\n    autoLedState: autoLedState,\n    isDayTime: isDayTime,\n    effHour: effHour,\n    badgeText: badgeText,\n    badgeBg: badgeBg,\n    badgeCol: badgeCol,\n    barCol: barCol,\n    statusDesc: statusDesc\n};\n\nreturn [{ payload: payloadUi }, ledCmd, tgAlert];",
+    "outputs": 3,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 680,
+    "wires": [
+      [
+        "ui_dli_card"
+      ],
+      [
+        "858d3d38d79e4bf1",
+        "bc389f479df13ddf"
+      ],
+      [
+        "tg_http_reply"
+      ]
+    ]
+  },
+  {
+    "id": "ui_dli_card",
+    "type": "ui_template",
+    "z": "5c5eb8737ea4ad75",
+    "name": "Thẻ Chiếu Sáng Hysteresis",
+    "group": "group_ctrl",
+    "order": 6,
+    "width": 10,
+    "height": 2,
+    "format": "<div style=\"background:#ffffff; border:1px solid #d5dbdb; border-radius:8px; padding:6px 10px; font-family:sans-serif;\">\n    <div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;\">\n        <span style=\"font-size:11px; font-weight:bold; color:#2c3e50;\">💡 Chiếu Sáng Bổ Sung (Hysteresis)</span>\n        <span style=\"font-size:9px; font-weight:bold; padding:2px 6px; border-radius:4px; background:{{msg.payload.badgeBg || '#eafaf1'}}; color:{{msg.payload.badgeCol || '#27ae60'}};\">\n            {{msg.payload.badgeText || '☀️ Đủ sáng tự nhiên'}}\n        </span>\n    </div>\n    \n    <!-- Thanh biểu diễn mức sáng kèm vạch phân định ngưỡng Hysteresis -->\n    <div style=\"background:#eaeded; border-radius:4px; height:12px; overflow:hidden; margin:4px 0; position:relative;\">\n        <div style=\"background:{{msg.payload.barCol || '#2ecc71'}}; width:{{msg.payload.lightPercent || 0}}%; height:100%; transition:width 0.4s ease;\"></div>\n        <!-- Vạch ngưỡng 25% (Bật) và 35% (Tắt) -->\n        <div style=\"position:absolute; left:25%; top:0; bottom:0; width:2px; background:#e74c3c;\" title=\"Ngưỡng Bật: < 25%\"></div>\n        <div style=\"position:absolute; left:35%; top:0; bottom:0; width:2px; background:#27ae60;\" title=\"Ngưỡng Tắt: > 35%\"></div>\n    </div>\n    \n    <div style=\"display:flex; justify-content:space-between; font-size:10px; color:#555; font-weight:600; margin-bottom:2px;\">\n        <span>Ánh sáng LDR: <b style=\"color:#2c3e50;\">{{msg.payload.lightPercent || '0.0'}}%</b> (Ngưỡng: 25% - 35%)</span>\n        <span style=\"color:{{msg.payload.autoLedState === 'ON' ? '#e67e22' : '#7f8c8d'}};\">Đèn: <b>{{msg.payload.autoLedState || 'OFF'}}</b></span>\n    </div>\n\n    <!-- Status & Test Button -->\n    <div style=\"display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding-top:3px; border-top:1px dashed #e5e8e8;\">\n        <span style=\"font-size:9px; color:#7f8c8d; line-height:1.2; flex:1; margin-right:4px;\">\n            {{msg.payload.statusDesc || 'Tự động bật đèn khi < 25%, tắt khi > 35%. Khóa tắt ban đêm.'}}\n        </span>\n        <button type=\"button\" ng-click=\"testLight()\" \n                style=\"background:#3498db; color:#fff; border:none; border-radius:4px; padding:2px 6px; font-size:9px; font-weight:bold; cursor:pointer; white-space:nowrap;\">\n            ⚡ Test 30s\n        </button>\n    </div>\n</div>\n<script>\n(function(scope) {\n    scope.testLight = function() {\n        scope.send({ topic: \"trigger_light_test\", payload: \"test_30s\" });\n    };\n})(scope);\n</script>",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 680,
+    "y": 650,
+    "wires": [
+      [
+        "node_dli_engine"
+      ]
+    ]
+  },
+  {
+    "id": "cmt_zone_1",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "📡 1. KẾT NỐI VÀ THEO DÕI TRẠNG THÁI ESP32 (WATCHDOG & UPTIME)",
+    "info": "Theo dõi esp32/status, giám sát Uptime và tự động kích hoạt Watchdog 12s khi ESP32 ngoại tuyến.",
+    "x": 300,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_2",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "🌡️ 2. THU THẬP DỮ LIỆU CẢM BIẾN MÔI TRƯỜNG & BIỂU ĐỒ REALTIME",
+    "info": "Nhận dữ liệu Nhiệt độ, Độ ẩm, Ánh sáng (đã qua lọc số 15 mẫu); hiển thị đồng hồ Gauge và Area Chart toàn dải.",
+    "x": 300,
+    "y": 210,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_3",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "🚨 3. HỆ THỐNG CẢNH BÁO QUÁ NHIỆT (UI TOAST & TELEGRAM NOTIFICATION)",
+    "info": "Phát hiện nhiệt độ bất thường, gửi cảnh báo Toast lên Dashboard và đẩy tin nhắn khẩn cấp qua Telegram Bot.",
+    "x": 300,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_4",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "☀️ 4. ĐỒNG HỒ THỜI GIAN THỰC & ĐỘNG CƠ DLI QUANG SINH HỌC (ĐÈN GROW)",
+    "info": "Quản lý múi giờ RTC, bộ chỉnh giờ linh hoạt; tích lũy Daily Light Integral 15.0 mol/m² và tự động kiểm toán bù sáng lúc 17h00.",
+    "x": 300,
+    "y": 610,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_5",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "💧 5. ĐỘNG CƠ LẬP LỊCH BƠM THÍCH ỨNG (NGÀY/ĐÊM & GHI ĐÈ KHẨN CẤP)",
+    "info": "Chu kỳ bơm 15p/15p ban ngày, giãn x1.5 ban đêm, nút Demo 30s và cơ chế ghi đè sục oxy làm mát khi nhiệt độ > 32°C.",
+    "x": 300,
+    "y": 790,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_6",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "🤖 6. TRỢ LÝ GIÁM SÁT & ĐIỀU KHIỂN 2 CHIỀU QUA TELEGRAM BOT",
+    "info": "Polling Telegram 2s, xử lý lệnh /status, /dli, /bat_bom, /tat_bom, /bat_den, /tat_den, /set_gio và cập nhật trạng thái thiết bị.",
+    "x": 300,
+    "y": 1040,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_7",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "💾 7. LƯU TRỮ LỊCH SỬ DỮ LIỆU SENSOR (CSV) & REST API GIAO TIẾP",
+    "info": "Tự động ghi lịch sử sensor vào file CSV, cung cấp endpoint GET /api/database và REST API /api/environment.",
+    "x": 300,
+    "y": 1250,
+    "wires": []
+  },
+  {
+    "id": "cmt_zone_8",
+    "type": "comment",
+    "z": "5c5eb8737ea4ad75",
+    "name": "🎨 8. TÙY BIẾN GIAO DIỆN DASHBOARD (CSS & THEME TỐI ƯU GỌN GÀNG)",
+    "info": "CSS tùy biến thẻ card, màu sắc gradient, tối ưu chiều cao giao diện điều khiển giúp hiển thị cân đối hoàn hảo.",
+    "x": 300,
+    "y": 1510,
+    "wires": []
+  }
+]
